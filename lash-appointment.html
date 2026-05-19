@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Lash Appointment</title>
+    <style>
+        :root {
+            --primary: #2c2c54;
+            --accent: #e84393;
+            --bg: #fdf2f8;
+            --card: #ffffff;
+            --text: #333;
+            --border: #f0d4e8;
+            --radius: 10px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 1rem;
+        }
+        .container { max-width: 600px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, var(--primary), #6c5ce7);
+            color: white;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+        .header h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .header p { opacity: 0.9; font-size: 0.9rem; }
+        .form-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 0 0 var(--radius) var(--radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        .field { margin-bottom: 1.5rem; }
+        label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem; }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(232, 67, 147, 0.1);
+        }
+        textarea { resize: vertical; min-height: 80px; }
+        .radio-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .radio-group label { font-weight: normal; display: flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .submit-btn:hover { background: #d63384; }
+        .info-box {
+            background: #fef3f8;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Book Your Lash Appointment</h1>
+            <p>Classic, Volume, or Hybrid — we've got you</p>
+        </div>
+        <form class="form-card" action="#" method="POST">
+            <div class="info-box">
+                <strong>Please arrive with clean, makeup-free lashes.</strong> Appointments with eye makeup may need to be rescheduled.
+            </div>
+            <div class="field">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required placeholder="Your name">
+            </div>
+            <div class="field">
+                <label for="phone">Phone *</label>
+                <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567">
+            </div>
+            <div class="field">
+                <label for="service">Service Type *</label>
+                <select id="service" name="service" required>
+                    <option value="">Select service...</option>
+                    <option value="classic_full">Classic Full Set (2-2.5 hrs)</option>
+                    <option value="volume_full">Volume Full Set (2.5-3 hrs)</option>
+                    <option value="hybrid_full">Hybrid Full Set (2-2.5 hrs)</option>
+                    <option value="mega_volume">Mega Volume Full Set (3+ hrs)</option>
+                    <option value="classic_fill">Classic Fill (1-1.5 hrs)</option>
+                    <option value="volume_fill">Volume Fill (1.5-2 hrs)</option>
+                    <option value="hybrid_fill">Hybrid Fill (1.5-2 hrs)</option>
+                    <option value="removal">Lash Removal (30 min)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="lash_style">Preferred Lash Style</label>
+                <select id="lash_style" name="lash_style">
+                    <option value="">No preference / discuss at appointment</option>
+                    <option value="natural">Natural</option>
+                    <option value="cat_eye">Cat Eye</option>
+                    <option value="doll_eye">Doll Eye</option>
+                    <option value="wispy">Wispy</option>
+                    <option value="dramatic">Dramatic / Glam</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>New Client or Returning?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="client_type" value="new"> New Client</label>
+                    <label><input type="radio" name="client_type" value="returning"> Returning Client</label>
+                </div>
+            </div>
+            <div class="field">
+                <label for="last_fill">If returning, when was your last fill?</label>
+                <select id="last_fill" name="last_fill">
+                    <option value="">N/A or New Client</option>
+                    <option value="2weeks">Within 2 weeks</option>
+                    <option value="3weeks">2-3 weeks ago</option>
+                    <option value="4weeks">3-4 weeks ago</option>
+                    <option value="over4">Over 4 weeks ago (may need full set)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="allergies">Allergies or Sensitivities</label>
+                <input type="text" id="allergies" name="allergies" placeholder="e.g., adhesive sensitivity, latex allergy">
+            </div>
+            <div class="field">
+                <label for="date">Preferred Date *</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="field">
+                <label for="time">Preferred Time</label>
+                <select id="time" name="time">
+                    <option value="">Any available</option>
+                    <option value="morning">Morning (9am-12pm)</option>
+                    <option value="afternoon">Afternoon (12pm-4pm)</option>
+                    <option value="evening">Evening (4pm-7pm)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="notes">Notes</label>
+                <textarea id="notes" name="notes" placeholder="Reference photos, special requests, etc."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Book My Lash Appointment</button>
+        </form>
+    </div>
+</body>
+</html>

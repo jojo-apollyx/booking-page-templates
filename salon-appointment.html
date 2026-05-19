@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Salon Appointment</title>
+    <style>
+        :root {
+            --primary: #2d1b69;
+            --accent: #9b59b6;
+            --bg: #faf8fc;
+            --card: #ffffff;
+            --text: #333333;
+            --border: #e8e0f0;
+            --radius: 10px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 1rem;
+        }
+        .container { max-width: 600px; margin: 0 auto; }
+        .header {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+        .header h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .header p { opacity: 0.9; font-size: 0.9rem; }
+        .form-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 0 0 var(--radius) var(--radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .field { margin-bottom: 1.5rem; }
+        label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem; }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.1);
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+        .service-option {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .service-option:has(input:checked) {
+            border-color: var(--accent);
+            background: rgba(155, 89, 182, 0.05);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .submit-btn:hover { background: #8e44ad; }
+        textarea { resize: vertical; min-height: 80px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Book Your Appointment</h1>
+            <p>Select your services and preferred time below</p>
+        </div>
+        <form class="form-card" action="#" method="POST">
+            <div class="field">
+                <label for="name">Your Name *</label>
+                <input type="text" id="name" name="name" required placeholder="Full name">
+            </div>
+            <div class="field">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567">
+            </div>
+            <div class="field">
+                <label>Services Needed *</label>
+                <div class="service-grid">
+                    <label class="service-option"><input type="checkbox" name="services" value="cut"> Haircut</label>
+                    <label class="service-option"><input type="checkbox" name="services" value="color"> Color</label>
+                    <label class="service-option"><input type="checkbox" name="services" value="highlights"> Highlights</label>
+                    <label class="service-option"><input type="checkbox" name="services" value="balayage"> Balayage</label>
+                    <label class="service-option"><input type="checkbox" name="services" value="blowout"> Blowout</label>
+                    <label class="service-option"><input type="checkbox" name="services" value="treatment"> Treatment</label>
+                    <label class="service-option"><input type="checkbox" name="services" value="extensions"> Extensions</label>
+                    <label class="service-option"><input type="checkbox" name="services" value="updo"> Updo / Style</label>
+                </div>
+            </div>
+            <div class="field">
+                <label for="stylist">Preferred Stylist</label>
+                <select id="stylist" name="stylist">
+                    <option value="">No preference</option>
+                    <option value="stylist1">— Add your stylists here —</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="hair_length">Current Hair Length</label>
+                <select id="hair_length" name="hair_length">
+                    <option value="">Select...</option>
+                    <option value="short">Short (above ears)</option>
+                    <option value="medium">Medium (shoulder length)</option>
+                    <option value="long">Long (past shoulders)</option>
+                    <option value="very_long">Very Long (mid-back+)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="date">Preferred Date *</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="field">
+                <label for="time">Preferred Time</label>
+                <select id="time" name="time">
+                    <option value="">Any available</option>
+                    <option value="morning">Morning (9am-12pm)</option>
+                    <option value="afternoon">Afternoon (12pm-4pm)</option>
+                    <option value="evening">Evening (4pm-7pm)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="notes">Special Requests</label>
+                <textarea id="notes" name="notes" placeholder="Anything we should know? Inspiration photos, allergies, etc."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Request Appointment</button>
+        </form>
+    </div>
+</body>
+</html>
